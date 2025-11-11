@@ -1,0 +1,22 @@
+#inclide<stdio.h>
+#include <stdlib.h>
+int main() {
+    FILE *temp_file = NULL; 
+    temp_file = tmpfile();
+ if (temp_file == NULL) {
+        perror("Error creating temporary file");
+        return 1;
+    }
+ printf("Temporary file created successfully and is ready for I/O.\n");
+     char write_data[] = "Temporary data storage.";
+    char read_buffer[100];
+    fputs(write_data, temp_file);
+    printf("Wrote: \"%s\" to the file.\n", write_data);
+    rewind(temp_file);
+    if (fgets(read_buffer, sizeof(read_buffer), temp_file) != NULL) {
+        printf("Read:  \"%s\" from the file.\n", read_buffer);
+    }
+    fclose(temp_file); 
+    printf("Temporary file closed and deleted.\n");
+  return 0;
+}
